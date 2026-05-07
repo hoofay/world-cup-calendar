@@ -286,13 +286,6 @@ for team in selected_teams:
     player_selections[team] = sel
     player_labels[team] = {p: (st.session_state.get(f"pl_{team}_{p}") or "") for p in sel}
 
-with st.expander("🔍 Debug info", expanded=False):
-    st.write(f"**selected_teams** ({len(selected_teams)}): {sorted(selected_teams)}")
-    st.write(f"**include_all_groups**: {include_all_groups}")
-    st.write(f"**include_knockout**: {include_knockout}")
-    st.write(f"**total fixtures in pool**: {len(ALL_FIXTURES)}")
-    st.write(f"**fixtures after filter**: {len(fixtures_to_include)}")
-
 if not fixtures_to_include:
     if not selected_teams and not include_all_groups:
         st.info("Select teams above (or enable 'Include ALL group stage games') to preview events.")
